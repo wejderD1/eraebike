@@ -1,0 +1,10 @@
+# WordPress sensitive / runtime files (never commit to public portfolio repo)
+wp-config.php
+*.sql
+*.sql.gz
+*.zip
+*.rar
+*.log
+.env
+.DS_Store
+Thumbs.db

@@ -1,0 +1,96 @@
+/**
+ * Era E-Bike (https://eraebike.com.pl)
+ * Production Custom CSS Overrides for Astra, WooCommerce & Spectra Blocks
+ * Author: Yurii Hnatiuk (@wejderD1)
+ */
+
+/* Smooth hover transitions across CTA, form, and Gutenberg/Spectra buttons */
+button,
+a.uagb-buttons-repeater.wp-block-button__link,
+.uagb-forms-main-submit-button,
+.wp-block-button__link {
+  transition: 0.2s all linear;
+}
+
+/* Signature asymmetric corner & dark contrast hover state */
+.woocommerce button.button:hover,
+a.button:hover,
+button.button:disabled:hover,
+a.uagb-buttons-repeater.wp-block-button__link:hover,
+.wp-block-button.is-style-outline .wp-block-button__link:hover,
+a.wp-block-button__link:hover,
+button.wc_forward:hover,
+button.wp-block-button__link:hover,
+.woocommerce-js div.product form.cart .reset_variations:hover,
+.woocommerce-js a.button:hover {
+  border-radius: 0;
+  border-top-right-radius: 20px;
+  background-color: #0c1406;
+}
+
+/* Inverted white/brand-green hover variant for dark/colored sections */
+.wp-block-uagb-buttons .uagb-block-dadb4d59 .uagb-button__wrapper .uagb-buttons-repeater.wp-block-button__link:hover,
+.bkg_white > .wp-block-button__link:hover,
+.wp-block__button__btn_white-green > .uagb-button__wrapper > .wp-block-button__link:hover {
+  background-color: #ffffff;
+  color: #8cc63f;
+}
+
+/* Brand green dropdown submenu */
+.main-navigation ul.sub-menu {
+  background-color: #8cc63f;
+}
+
+/* WooCommerce sidebar price filter & search button styling */
+.text-filter-price {
+  font-size: 16px;
+}
+
+#secondary .wp-block-search__button {
+  padding: 0.7em 1.2em;
+}
+
+#secondary .wp-block-search__button:hover {
+  border-radius: 0;
+  border-top-right-radius: 20px;
+}
+
+/* WooCommerce variable product "Reset variations" button alignment */
+table.variations[role="presentation"] tbody tr td button.reset_variations,
+.woocommerce-js div.product form.cart .reset_variations {
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+  height: 30px;
+  color: #ffffff;
+  font-size: 15px;
+  padding: 17px 30px;
+  opacity: 1;
+}
+
+/* Archive titles & header spacing adjustments */
+.page-title.ast-archive-title {
+  font-size: 25px;
+}
+
+.ast-archive-entry-banner {
+  display: none;
+}
+
+.site-above-header-wrap .ast-builder-grid-row-container .site-header-focus-item .ast-container {
+  margin: 0;
+}
+
+.site-header-above-section-center .site-header-section .ast-flex .ast-grid-section-center {
+  display: block !important;
+}
+
+/* Footer heading spacing & top promotional ticker width */
+#block-70,
+.footer-title {
+  margin-bottom: 0.2em;
+}
+
+.ditty.ditty-ticker {
+  width: 20rem !important;
+}
