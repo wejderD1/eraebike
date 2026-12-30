@@ -3,7 +3,7 @@
  * Plugin Name: Era E-Bike — Store & UX Tweaks
  * Plugin URI:  https://eraebike.com.pl
  * Description: Spójny wygląd Jasny Nordic + zieleń marki Era E-Bike (#8CC63F) dla Astry i WooCommerce: pasek sortowania i filtr marek, szerszy katalog, slajder nowości, Trust Badges, czysta stopka i mobilny pasek kontaktu.
- * Version:     2.0.0
+ * Version:     2.1.0
  * Author:      Yurii Hnatiuk
  * Author URI:  https://github.com/wejderD1
  * Text Domain: eraebike-tweaks
@@ -25,7 +25,7 @@ add_action( 'wp_enqueue_scripts', 'eraebike_tweaks_enqueue_styles', 99 );
 function eraebike_tweaks_enqueue_styles(): void {
 	$css_path = plugin_dir_path( __FILE__ ) . 'assets/css/eraebike-tweaks.css';
 	$css_url  = plugin_dir_url( __FILE__ ) . 'assets/css/eraebike-tweaks.css';
-	$version  = file_exists( $css_path ) ? (string) filemtime( $css_path ) : '2.0.0';
+	$version  = file_exists( $css_path ) ? (string) filemtime( $css_path ) : '2.1.0';
 
 	wp_enqueue_style( 'eraebike-tweaks', $css_url, array(), $version );
 }
@@ -525,7 +525,56 @@ function eraebike_render_clean_footer(): void {
 }
 
 /**
- * 8. Sticky mobile quick-call bar (< 768px), automatically hidden on Cart & Checkout.
+ * 8. Replace WooCommerce sidebar "Przydatne linki" widget (nav_menu-7) with Sezonowy Ogród Radomsko partner card.
+ */
+add_filter( 'widget_display_callback', 'eraebike_replace_useful_links_widget', 10, 3 );
+function eraebike_replace_useful_links_widget( $instance, WP_Widget $widget, array $args ) {
+	if ( ! is_array( $instance ) ) {
+		return $instance;
+	}
+
+	$title     = isset( $instance['title'] ) ? trim( (string) $instance['title'] ) : '';
+	$is_target = ( 'nav_menu-7' === $widget->id ) || ( 'nav_menu' === $widget->id_base && 0 === strcasecmp( $title, 'Przydatne linki' ) );
+
+	if ( $is_target && function_exists( 'is_woocommerce' ) && is_woocommerce() ) {
+		echo eraebike_get_sezonowy_ogrod_banner_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		return false;
+	}
+
+	return $instance;
+}
+
+add_shortcode( 'era_partner_sezonowy_ogrod', 'eraebike_get_sezonowy_ogrod_banner_html' );
+function eraebike_get_sezonowy_ogrod_banner_html(): string {
+	ob_start();
+	?>
+	<aside class="widget era-partner-ad" aria-label="Polecany partner: Sezonowy Ogród Radomsko">
+		<div class="era-partner-ad-top">
+			<span class="era-partner-ad-pill">Polecamy · Radomsko</span>
+			<span class="era-partner-ad-icon" aria-hidden="true">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+			</span>
+		</div>
+		<h3 class="era-partner-ad-title">Sezonowy Ogród</h3>
+		<p class="era-partner-ad-tagline">Sklep ogrodniczy · Radomsko</p>
+		<p class="era-partner-ad-desc">
+			Żyjemy w zgodzie z naturą — rośliny, nasiona, nawozy oraz sprawdzone akcesoria do Twojego ogrodu.
+		</p>
+		<ul class="era-partner-ad-list">
+			<li>Rośliny, nasiona i nawozy</li>
+			<li>Narzędzia i wyposażenie ogrodu</li>
+			<li>Wygodne zakupy online</li>
+		</ul>
+		<a class="era-partner-ad-btn" href="https://sezonowy-ogrod.pl/" target="_blank" rel="noopener noreferrer">
+			Odwiedź sezonowy-ogrod.pl &rarr;
+		</a>
+	</aside>
+	<?php
+	return (string) ob_get_clean();
+}
+
+/**
+ * 9. Sticky mobile quick-call bar (< 768px), automatically hidden on Cart & Checkout.
  */
 add_action( 'wp_footer', 'eraebike_tweaks_mobile_call_bar' );
 function eraebike_tweaks_mobile_call_bar(): void {
