@@ -1,8 +1,20 @@
 /**
- * Era E-Bike — Scoped Astra + WooCommerce UX Tweaks (v1.5.0)
- * Does NOT override Astra fonts, global colors, or homepage structure.
+ * Era E-Bike — Jasny Nordic + Brand Green (#8CC63F) Store Theme Layer (v2.0.0)
+ * Harmonizes Astra + WooCommerce with Jasny Nordic palette while keeping
+ * .era-shop-toolbar colors, Astra fonts, and logo header intact.
  * Author: Yurii Hnatiuk (@wejderD1)
  */
+
+:root {
+  --era-nordic-bg: #f2f6ef;
+  --era-nordic-surface: #ffffff;
+  --era-nordic-border: #dce5d6;
+  --era-nordic-ink: #0c1406;
+  --era-nordic-muted: #4b5548;
+  --era-brand-green: #8cc63f;
+  --era-brand-green-dark: #5f8f22;
+  --era-brand-green-soft: #eaf4de;
+}
 
 /* 1. Slimmer top ticker bar (removes Astra default 50px min-height) */
 .site-above-header-wrap {
@@ -19,7 +31,14 @@ body:not(.ast-theme-transparent-header) .ast-below-header-bar {
   background-color: #0c1406 !important;
 }
 
-/* 3. Wider WooCommerce container & spacious product grid */
+/* 3. Wider WooCommerce container & Jasny Nordic + #8CC63F Store Polish */
+body.woocommerce,
+body.woocommerce-page,
+body.ast-separate-container.woocommerce,
+body.ast-separate-container.woocommerce-page {
+  background-color: var(--era-nordic-bg) !important;
+}
+
 body.woocommerce-page #content .ast-container,
 body.woocommerce #content .ast-container {
   max-width: 1440px !important;
@@ -28,6 +47,291 @@ body.woocommerce #content .ast-container {
 
 .ast-separate-container .ast-woocommerce-container {
   padding: 36px 32px !important;
+  background-color: var(--era-nordic-surface) !important;
+  border: 1px solid var(--era-nordic-border);
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(12, 20, 6, 0.05);
+}
+
+/* Sidebar widgets as clean Nordic white cards */
+body.woocommerce-page #secondary .widget,
+body.woocommerce #secondary .widget {
+  background-color: var(--era-nordic-surface) !important;
+  border: 1px solid var(--era-nordic-border);
+  border-radius: 14px;
+  padding: 20px !important;
+  margin-bottom: 18px !important;
+  box-shadow: 0 6px 18px rgba(12, 20, 6, 0.04);
+}
+
+body.woocommerce-page #secondary .widget-title,
+body.woocommerce #secondary .widget-title,
+body.woocommerce-page #secondary h2,
+body.woocommerce #secondary h2 {
+  color: var(--era-nordic-ink) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em;
+}
+
+/* Search bar inside sidebar */
+#secondary .dgwt-wcas-search-input,
+#secondary input[type="search"] {
+  border: 1px solid #cfd9c7 !important;
+  border-radius: 8px 0 0 8px !important;
+  background-color: #fbfdf9 !important;
+  color: var(--era-nordic-ink) !important;
+}
+
+#secondary .dgwt-wcas-search-input:focus,
+#secondary input[type="search"]:focus {
+  border-color: var(--era-brand-green) !important;
+  outline: none;
+}
+
+/* Unified Jasny Nordic Product Cards (Catalog + Homepage product grids) */
+.woocommerce ul.products li.product {
+  background-color: var(--era-nordic-surface) !important;
+  border: 1px solid #dfe8d9;
+  border-radius: 14px;
+  padding: 14px 14px 18px !important;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 5px 16px rgba(12, 20, 6, 0.045);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.woocommerce ul.products li.product:hover {
+  transform: translateY(-4px);
+  border-color: var(--era-brand-green);
+  box-shadow: 0 14px 28px rgba(12, 20, 6, 0.1);
+}
+
+.woocommerce ul.products li.product .astra-shop-thumbnail-wrap {
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #f7faf4;
+  margin-bottom: 12px;
+}
+
+.woocommerce ul.products li.product .astra-shop-thumbnail-wrap img {
+  transition: transform 0.35s ease;
+}
+
+.woocommerce ul.products li.product:hover .astra-shop-thumbnail-wrap img {
+  transform: scale(1.03);
+}
+
+.woocommerce ul.products li.product .astra-shop-summary-wrap {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.woocommerce ul.products li.product .ast-woo-product-category {
+  font-size: 11px !important;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--era-brand-green-dark) !important;
+  margin-bottom: 4px;
+}
+
+.woocommerce ul.products li.product .woocommerce-loop-product__title {
+  color: var(--era-nordic-ink) !important;
+  font-weight: 700 !important;
+  line-height: 1.38 !important;
+  margin-bottom: 8px !important;
+}
+
+.woocommerce ul.products li.product .price {
+  color: var(--era-nordic-ink) !important;
+  font-weight: 800 !important;
+  font-size: 16px !important;
+  margin-top: auto !important;
+  margin-bottom: 12px !important;
+}
+
+.woocommerce ul.products li.product .price ins {
+  color: var(--era-brand-green-dark) !important;
+  text-decoration: none;
+}
+
+.woocommerce ul.products li.product .button,
+.woocommerce ul.products li.product a.button {
+  background-color: var(--era-brand-green) !important;
+  color: var(--era-nordic-ink) !important;
+  font-weight: 700 !important;
+  border-radius: 8px !important;
+  padding: 10px 14px !important;
+  text-align: center;
+  border: none !important;
+  transition: all 0.2s ease;
+}
+
+.woocommerce ul.products li.product .button:hover,
+.woocommerce ul.products li.product a.button:hover {
+  background-color: var(--era-nordic-ink) !important;
+  color: var(--era-brand-green) !important;
+  border-radius: 0 18px 0 0 !important;
+}
+
+/* Sale badge in brand green */
+.woocommerce span.onsale {
+  background-color: var(--era-brand-green) !important;
+  color: var(--era-nordic-ink) !important;
+  font-weight: 800 !important;
+  border-radius: 999px !important;
+  padding: 4px 10px !important;
+  min-height: auto !important;
+  min-width: auto !important;
+  line-height: 1.3 !important;
+  font-size: 11px !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Single Product Page — Nordic Polish */
+.woocommerce div.product div.images .woocommerce-product-gallery__wrapper {
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.woocommerce div.product .product_title {
+  color: var(--era-nordic-ink) !important;
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+}
+
+.woocommerce div.product p.price,
+.woocommerce div.product span.price {
+  color: var(--era-nordic-ink) !important;
+  font-weight: 800 !important;
+}
+
+.woocommerce div.product form.cart .button.single_add_to_cart_button {
+  background-color: var(--era-brand-green) !important;
+  color: var(--era-nordic-ink) !important;
+  font-weight: 800 !important;
+  border-radius: 10px !important;
+  padding: 14px 28px !important;
+  transition: all 0.2s ease;
+}
+
+.woocommerce div.product form.cart .button.single_add_to_cart_button:hover {
+  background-color: var(--era-nordic-ink) !important;
+  color: var(--era-brand-green) !important;
+  border-radius: 0 20px 0 0 !important;
+}
+
+.woocommerce div.product form.cart div.quantity input.qty {
+  border: 1px solid #cfd9c7 !important;
+  border-radius: 8px !important;
+  background-color: #fbfdf9 !important;
+  color: var(--era-nordic-ink) !important;
+}
+
+/* Single Product Tabs */
+.woocommerce div.product .woocommerce-tabs ul.tabs {
+  border-bottom: 1px solid var(--era-nordic-border) !important;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 12px !important;
+}
+
+.woocommerce div.product .woocommerce-tabs ul.tabs li {
+  border: 1px solid #d5dfd0 !important;
+  border-radius: 999px !important;
+  background-color: var(--era-nordic-bg) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.woocommerce div.product .woocommerce-tabs ul.tabs li::before,
+.woocommerce div.product .woocommerce-tabs ul.tabs li::after {
+  display: none !important;
+}
+
+.woocommerce div.product .woocommerce-tabs ul.tabs li a {
+  display: inline-block;
+  padding: 8px 16px !important;
+  color: var(--era-nordic-ink) !important;
+  font-weight: 700 !important;
+  font-size: 13px !important;
+}
+
+.woocommerce div.product .woocommerce-tabs ul.tabs li.active {
+  background-color: var(--era-nordic-ink) !important;
+  border-color: var(--era-nordic-ink) !important;
+}
+
+.woocommerce div.product .woocommerce-tabs ul.tabs li.active a {
+  color: var(--era-brand-green) !important;
+}
+
+/* Breadcrumbs & Pagination */
+.woocommerce .woocommerce-breadcrumb {
+  color: var(--era-nordic-muted) !important;
+  font-size: 13px !important;
+  margin-bottom: 16px !important;
+}
+
+.woocommerce .woocommerce-breadcrumb a {
+  color: var(--era-brand-green-dark) !important;
+}
+
+.woocommerce nav.woocommerce-pagination ul {
+  border: none !important;
+  display: inline-flex;
+  gap: 6px;
+}
+
+.woocommerce nav.woocommerce-pagination ul li {
+  border: none !important;
+}
+
+.woocommerce nav.woocommerce-pagination ul li a,
+.woocommerce nav.woocommerce-pagination ul li span {
+  border: 1px solid #d5dfd0 !important;
+  border-radius: 8px !important;
+  min-width: 38px;
+  height: 38px;
+  line-height: 36px !important;
+  padding: 0 10px !important;
+  background-color: #ffffff !important;
+  color: var(--era-nordic-ink) !important;
+  font-weight: 700;
+}
+
+.woocommerce nav.woocommerce-pagination ul li span.current,
+.woocommerce nav.woocommerce-pagination ul li a:hover {
+  background-color: var(--era-nordic-ink) !important;
+  border-color: var(--era-nordic-ink) !important;
+  color: var(--era-brand-green) !important;
+}
+
+/* Cart & Checkout Polish */
+.woocommerce-cart .cart_totals,
+.woocommerce-checkout #order_review {
+  background-color: var(--era-nordic-bg);
+  border: 1px solid var(--era-nordic-border);
+  border-radius: 14px;
+  padding: 20px !important;
+}
+
+.woocommerce-cart .wc-proceed-to-checkout a.checkout-button,
+.woocommerce-checkout #place_order {
+  background-color: var(--era-brand-green) !important;
+  color: var(--era-nordic-ink) !important;
+  font-weight: 800 !important;
+  border-radius: 10px !important;
+}
+
+.woocommerce-cart .wc-proceed-to-checkout a.checkout-button:hover,
+.woocommerce-checkout #place_order:hover {
+  background-color: var(--era-nordic-ink) !important;
+  color: var(--era-brand-green) !important;
+  border-radius: 0 20px 0 0 !important;
 }
 
 @media (min-width: 922px) {
@@ -49,6 +353,7 @@ body.woocommerce #content .ast-container {
 @media (max-width: 767px) {
   .ast-separate-container .ast-woocommerce-container {
     padding: 20px 14px !important;
+    border-radius: 12px;
   }
 }
 

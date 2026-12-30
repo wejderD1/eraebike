@@ -2,8 +2,8 @@
 /**
  * Plugin Name: Era E-Bike — Store & UX Tweaks
  * Plugin URI:  https://eraebike.com.pl
- * Description: Lekkie poprawki UX dla sklepu Era E-Bike (Astra + WooCommerce): pasek sortowania i filtr marek rowerów nad siatką produktów, szerszy katalog, Trust Badges, mobilny pasek kontaktu i zabezpieczenia.
- * Version:     1.5.0
+ * Description: Spójny wygląd Jasny Nordic + zieleń marki Era E-Bike (#8CC63F) dla Astry i WooCommerce: pasek sortowania i filtr marek, szerszy katalog, slajder nowości, Trust Badges, czysta stopka i mobilny pasek kontaktu.
+ * Version:     2.0.0
  * Author:      Yurii Hnatiuk
  * Author URI:  https://github.com/wejderD1
  * Text Domain: eraebike-tweaks
@@ -25,7 +25,7 @@ add_action( 'wp_enqueue_scripts', 'eraebike_tweaks_enqueue_styles', 99 );
 function eraebike_tweaks_enqueue_styles(): void {
 	$css_path = plugin_dir_path( __FILE__ ) . 'assets/css/eraebike-tweaks.css';
 	$css_url  = plugin_dir_url( __FILE__ ) . 'assets/css/eraebike-tweaks.css';
-	$version  = file_exists( $css_path ) ? (string) filemtime( $css_path ) : '1.5.0';
+	$version  = file_exists( $css_path ) ? (string) filemtime( $css_path ) : '2.0.0';
 
 	wp_enqueue_style( 'eraebike-tweaks', $css_url, array(), $version );
 }

@@ -466,14 +466,16 @@ class Era_Ebike_News {
 	public static function render_slider_shortcode( $atts = array() ): string {
 		$atts = shortcode_atts(
 			array(
-				'limit' => 12,
-				'theme' => 'dark',
+				'limit'         => 12,
+				'theme'         => 'light',
+				'show_switcher' => '0',
 			),
 			(array) $atts,
 			'era_news_slider'
 		);
 
-		$theme = in_array( $atts['theme'], array( 'dark', 'light', 'brand' ), true ) ? $atts['theme'] : 'dark';
+		$theme         = in_array( $atts['theme'], array( 'dark', 'light', 'brand' ), true ) ? $atts['theme'] : 'light';
+		$show_switcher = '1' === (string) $atts['show_switcher'] && current_user_can( 'manage_options' );
 
 		$posts = get_posts(
 			array(
@@ -497,12 +499,11 @@ class Era_Ebike_News {
 		wp_enqueue_script( 'eraebike-news-slider', $js_url, array(), $js_ver, true );
 
 		$slider_id = 'era-news-slider-' . wp_rand( 100, 999 );
-		$is_admin  = current_user_can( 'manage_options' );
 
 		ob_start();
 		?>
 		<section class="era-news-section era-theme-<?php echo esc_attr( $theme ); ?>" id="<?php echo esc_attr( $slider_id ); ?>" data-era-slider data-era-theme="<?php echo esc_attr( $theme ); ?>">
-			<?php if ( $is_admin ) : ?>
+			<?php if ( $show_switcher ) : ?>
 				<div class="era-admin-theme-bar" data-era-theme-switcher>
 					<span class="era-admin-theme-label">Podgląd wariantu (widzi tylko admin):</span>
 					<button type="button" class="era-theme-btn <?php echo 'dark' === $theme ? 'is-active' : ''; ?>" data-set-theme="dark">1. Dark Tech</button>
