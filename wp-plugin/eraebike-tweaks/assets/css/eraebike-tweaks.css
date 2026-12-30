@@ -1,5 +1,5 @@
 /**
- * Era E-Bike — Jasny Nordic + Brand Green (#8CC63F) Store Theme Layer (v2.1.0)
+ * Era E-Bike — Jasny Nordic + Brand Green (#8CC63F) Store Theme Layer (v2.2.0)
  * Harmonizes Astra + WooCommerce with Jasny Nordic palette while keeping
  * .era-shop-toolbar colors, Astra fonts, and logo header intact.
  * Author: Yurii Hnatiuk (@wejderD1)
@@ -1706,7 +1706,674 @@ input.wc-block-components-price-slider__amount {
   border-radius: 0 18px 0 0;
 }
 
-/* 11. Sticky Mobile Quick-Call Bar (< 768px) */
+/* 11. Service Page (page-id-2279) — Nordic Harmonization + Variant C + Photo Gallery */
+body.page-id-2279,
+body.page-id-2279 .site-content {
+  background-color: var(--era-nordic-bg) !important;
+}
+
+/* Match preserved separator & myStromer top section to Jasny Nordic + #8CC63F */
+body.page-id-2279 .entry-content > hr.wp-block-separator {
+  background-color: #8cc63f !important;
+  height: 4px !important;
+  border: none !important;
+  margin: 0 !important;
+  max-width: 100% !important;
+}
+
+body.page-id-2279 .entry-content > .wp-block-group.alignfull {
+  background-color: #ffffff !important;
+  border-bottom: 1px solid var(--era-nordic-border) !important;
+  box-shadow: 0 8px 24px rgba(12, 20, 6, 0.04);
+}
+
+/* Service Ending Container ([era_service_ending]) */
+.era-srv-wrap {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 40px 24px 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.era-srv-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #5f8f22;
+  margin-bottom: 6px;
+}
+
+.era-srv-title {
+  margin: 0 0 12px !important;
+  font-size: 26px !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+  color: #0c1406 !important;
+}
+
+.era-srv-lead {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #4b5548;
+}
+
+/* 2-Column Variant C Main Grid */
+.era-srv-main-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.9fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.era-srv-col-left {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.era-srv-card {
+  background-color: #ffffff;
+  border: 1px solid #dce5d6;
+  border-radius: 18px;
+  padding: 28px 28px 24px;
+  box-shadow: 0 8px 24px rgba(12, 20, 6, 0.05);
+}
+
+.era-srv-feature-list {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.era-srv-feature-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 15px;
+  border-radius: 12px;
+  background-color: #f5f8f2;
+  border: 1px solid #e1e9dc;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #3d483a;
+}
+
+.era-srv-feature-list li.is-highlight {
+  background-color: #eef7e3;
+  border: 1.5px solid #8cc63f;
+}
+
+.era-srv-feature-list li strong {
+  display: block;
+  color: #0c1406;
+  font-size: 14px;
+  margin-bottom: 2px;
+}
+
+.era-srv-dot {
+  flex: 0 0 10px;
+  height: 10px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background-color: #8cc63f;
+}
+
+.era-srv-contact-strip {
+  background-color: #0c1406;
+  color: #ffffff;
+  border-radius: 16px;
+  padding: 20px 24px;
+  border-left: 4px solid #8cc63f;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.era-srv-strip-label {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #8cc63f;
+  margin-bottom: 4px;
+}
+
+.era-srv-strip-addr {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.era-srv-strip-mail {
+  font-size: 13px;
+  color: #c2cebc;
+  margin-top: 2px;
+}
+
+.era-srv-strip-mail a {
+  color: #8cc63f !important;
+  text-decoration: none;
+}
+
+.era-srv-call-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  border-radius: 10px;
+  background-color: #8cc63f;
+  color: #0c1406 !important;
+  font-size: 15px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.era-srv-call-cta:hover {
+  background-color: #ffffff;
+  color: #0c1406 !important;
+  border-radius: 0 18px 0 0;
+}
+
+/* Repair Form Card */
+.era-srv-form-card {
+  background-color: #ffffff;
+  border: 2px solid #8cc63f;
+  border-radius: 18px;
+  padding: 26px 24px;
+  box-shadow: 0 14px 32px rgba(12, 20, 6, 0.08);
+}
+
+.era-srv-form-pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: #eaf4de;
+  color: #5f8f22;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+
+.era-srv-form-title {
+  margin: 0 0 6px !important;
+  font-size: 22px !important;
+  font-weight: 800 !important;
+  color: #0c1406 !important;
+}
+
+.era-srv-form-sub {
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #4b5548;
+}
+
+.era-srv-alert {
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.45;
+  margin-bottom: 14px;
+}
+
+.era-srv-alert--ok {
+  background-color: #eaf4de;
+  border: 1px solid #8cc63f;
+  color: #0c1406;
+}
+
+.era-srv-alert--err {
+  background-color: #fef2f2;
+  border: 1px solid #fca5a5;
+  color: #7f1d1d;
+}
+
+.era-hp-field {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+}
+
+.era-srv-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.era-form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.era-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.era-form-field label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #0c1406;
+}
+
+.era-form-field input,
+.era-form-field select,
+.era-form-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px !important;
+  border: 1px solid #cfd9c7 !important;
+  border-radius: 9px !important;
+  background-color: #fbfdf9 !important;
+  color: #0c1406 !important;
+  font-size: 13.5px !important;
+}
+
+.era-form-field input:focus,
+.era-form-field select:focus,
+.era-form-field textarea:focus {
+  outline: none;
+  border-color: #8cc63f !important;
+  background-color: #ffffff !important;
+}
+
+.era-srv-submit-btn {
+  width: 100%;
+  padding: 13px 18px !important;
+  border: none !important;
+  border-radius: 10px !important;
+  background-color: #8cc63f !important;
+  color: #0c1406 !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.era-srv-submit-btn:hover {
+  background-color: #0c1406 !important;
+  color: #8cc63f !important;
+  border-radius: 0 20px 0 0 !important;
+}
+
+.era-srv-form-note {
+  margin: 0;
+  font-size: 12px;
+  text-align: center;
+  color: #5b6658;
+}
+
+/* Multi-Photo Service Gallery */
+.era-srv-gallery-section {
+  background-color: #ffffff;
+  border: 1px solid #dce5d6;
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 8px 24px rgba(12, 20, 6, 0.05);
+}
+
+.era-srv-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.era-srv-gallery-hint {
+  font-size: 12px;
+  font-weight: 600;
+  color: #5f8f22;
+  background-color: #eaf4de;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.era-srv-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.era-srv-photo-card {
+  margin: 0;
+  background-color: #f7faf4;
+  border: 1px solid #dfe8d9;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.era-srv-photo-card:hover {
+  transform: translateY(-3px);
+  border-color: #8cc63f;
+  box-shadow: 0 12px 24px rgba(12, 20, 6, 0.09);
+}
+
+.era-srv-photo-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 0 !important;
+  border: none !important;
+  background-color: #0c1406 !important;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.era-srv-photo-btn:hover {
+  border-radius: 0 !important;
+}
+
+.era-srv-photo-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.era-srv-photo-card:hover .era-srv-photo-btn img {
+  transform: scale(1.05);
+}
+
+.era-srv-photo-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: rgba(12, 20, 6, 0.82);
+  color: #8cc63f;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.era-srv-photo-caption {
+  padding: 12px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #0c1406;
+}
+
+/* Brand Logos Section */
+.era-srv-brands-section {
+  background-color: #ffffff;
+  border: 1px solid #dce5d6;
+  border-radius: 18px;
+  padding: 26px 28px;
+  text-align: center;
+}
+
+.era-srv-brands-title {
+  margin: 0 0 18px !important;
+  font-size: 20px !important;
+  font-weight: 800 !important;
+  color: #0c1406 !important;
+}
+
+.era-srv-logos-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.era-srv-logo-tile {
+  background-color: #f7faf4;
+  border: 1px solid #e3ebe0;
+  border-radius: 12px;
+  padding: 14px 16px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.era-srv-logo-tile img {
+  max-height: 44px;
+  max-width: 140px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.era-srv-more-brands {
+  font-size: 13px;
+  color: #4b5548;
+}
+
+.era-srv-more-brands strong {
+  color: #0c1406;
+}
+
+/* Clean Parts Shortcut Strip */
+.era-srv-parts-strip {
+  background-color: #ffffff;
+  border: 1px solid #dce5d6;
+  border-radius: 16px;
+  padding: 22px 26px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.era-srv-parts-title {
+  margin: 0 0 10px !important;
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  color: #0c1406 !important;
+}
+
+.era-srv-parts-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.era-srv-parts-links a {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background-color: #f2f6ef;
+  border: 1px solid #d5dfd0;
+  color: #0c1406 !important;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.era-srv-parts-links a:hover {
+  background-color: #0c1406;
+  border-color: #0c1406;
+  color: #8cc63f !important;
+}
+
+.era-srv-parts-cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 20px;
+  border-radius: 10px;
+  background-color: #8cc63f;
+  color: #0c1406 !important;
+  font-size: 13.5px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.era-srv-parts-cta:hover {
+  background-color: #0c1406;
+  color: #8cc63f !important;
+  border-radius: 0 18px 0 0;
+}
+
+/* Lightbox Overlay */
+.era-lightbox[hidden] {
+  display: none !important;
+}
+
+.era-lightbox {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 999999 !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.era-lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(12, 20, 6, 0.88);
+  backdrop-filter: blur(4px);
+}
+
+.era-lightbox-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 980px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.era-lightbox-figure {
+  margin: 0;
+  max-width: 840px;
+  width: 100%;
+  text-align: center;
+}
+
+.era-lightbox-figure img {
+  max-width: 100%;
+  max-height: 76vh;
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  display: block;
+  margin: 0 auto;
+}
+
+.era-lightbox-figure figcaption {
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #e6eee1;
+}
+
+.era-lightbox-close {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50% !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  background-color: rgba(12, 20, 6, 0.8) !important;
+  color: #ffffff !important;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 0 !important;
+}
+
+.era-lightbox-close:hover {
+  background-color: #8cc63f !important;
+  color: #0c1406 !important;
+  border-radius: 50% !important;
+}
+
+.era-lightbox-nav {
+  flex: 0 0 44px;
+  height: 44px;
+  border-radius: 50% !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  background-color: rgba(12, 20, 6, 0.78) !important;
+  color: #ffffff !important;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 0 !important;
+}
+
+.era-lightbox-nav:hover {
+  background-color: #8cc63f !important;
+  color: #0c1406 !important;
+  border-radius: 50% !important;
+}
+
+@media (max-width: 980px) {
+  .era-srv-main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .era-srv-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .era-srv-logos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .era-srv-wrap {
+    padding: 24px 14px 16px;
+    gap: 22px;
+  }
+
+  .era-srv-card,
+  .era-srv-form-card,
+  .era-srv-gallery-section,
+  .era-srv-brands-section {
+    padding: 20px 16px;
+  }
+
+  .era-form-row-2,
+  .era-srv-gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .era-lightbox-nav {
+    display: none;
+  }
+}
+
+/* 12. Sticky Mobile Quick-Call Bar (< 768px) */
 .era-mobile-call-bar {
   display: none;
 }
