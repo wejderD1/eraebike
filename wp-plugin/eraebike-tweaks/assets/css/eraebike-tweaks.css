@@ -1,5 +1,5 @@
 /**
- * Era E-Bike — Jasny Nordic + Brand Green (#8CC63F) Store Theme Layer (v2.3.0)
+ * Era E-Bike — Jasny Nordic + Brand Green (#8CC63F) Store Theme Layer (v2.3.1)
  * Harmonizes Astra + WooCommerce with Jasny Nordic palette while keeping
  * .era-shop-toolbar colors, Astra fonts, and logo header intact.
  * Author: Yurii Hnatiuk (@wejderD1)
@@ -1710,6 +1710,25 @@ input.wc-block-components-price-slider__amount {
 body.page-id-2279,
 body.page-id-2279 .site-content {
   background-color: var(--era-nordic-bg) !important;
+}
+
+/* Allow Hero & myStromer band on Service page to span true 100% edge-to-edge width */
+body.page-id-2279 #content > .ast-container,
+body.page-id-2279 #primary,
+body.page-id-2279 .ast-article-single,
+body.page-id-2279 .entry-content {
+  max-width: 100% !important;
+  width: 100% !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+body.page-id-2279 .entry-content > .wp-block-shortcode {
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
 .era-srv-page {
