@@ -1,5 +1,5 @@
 /**
- * Era E-Bike — Jasny Nordic + Brand Green (#8CC63F) Store Theme Layer (v2.4.0)
+ * Era E-Bike — Jasny Nordic + Brand Green (#8CC63F) Store Theme Layer (v2.5.0)
  * Harmonizes Astra + WooCommerce with Jasny Nordic palette while keeping
  * .era-shop-toolbar colors, Astra fonts, and logo header intact.
  * Author: Yurii Hnatiuk (@wejderD1)
@@ -2694,7 +2694,156 @@ body.page-id-2279 .entry-content > .wp-block-shortcode {
   }
 }
 
-/* 13. Sticky Mobile Quick-Call Bar (< 768px) */
+/* 13. Product Availability UX ("Na zamówienie", "Brak w magazynie") & Card Status Pills */
+.era-order-notice,
+.era-oos-box {
+  margin: 0 0 18px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.era-order-notice {
+  background-color: #f4faec;
+  border: 1.5px solid #8cc63f;
+  color: #0c1406;
+}
+
+.era-oos-box {
+  background-color: #f5f7f3;
+  border: 1px solid #cfd9c7;
+  color: #0c1406;
+}
+
+.era-order-notice-head,
+.era-oos-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.era-status-pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.era-status-pill--order {
+  background-color: #0c1406;
+  color: #8cc63f;
+}
+
+.era-status-pill--oos {
+  background-color: #374151;
+  color: #ffffff;
+}
+
+.era-order-notice-text,
+.era-oos-text {
+  margin: 0 0 12px !important;
+  color: #3d483a;
+  font-size: 13px;
+}
+
+.era-order-call-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background-color: #0c1406;
+  color: #8cc63f !important;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.era-order-call-link:hover {
+  background-color: #8cc63f;
+  color: #0c1406 !important;
+}
+
+.era-oos-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.era-oos-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background-color: #8cc63f;
+  color: #0c1406 !important;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.era-oos-btn-primary:hover {
+  background-color: #0c1406;
+  color: #8cc63f !important;
+  border-radius: 0 18px 0 0;
+}
+
+.era-oos-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background-color: #ffffff;
+  border: 1px solid #cfd9c7;
+  color: #0c1406 !important;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.era-oos-btn-secondary:hover {
+  border-color: #0c1406;
+}
+
+/* Catalog card badges */
+.woocommerce ul.products li.product {
+  position: relative;
+}
+
+.era-card-badge {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  z-index: 5;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.era-card-badge--order {
+  background-color: #0c1406;
+  color: #8cc63f;
+  border: 1px solid rgba(140, 198, 63, 0.5);
+}
+
+.era-card-badge--oos {
+  background-color: rgba(55, 65, 81, 0.92);
+  color: #ffffff;
+}
+
+/* 14. Sticky Mobile Quick-Call Bar (< 768px) */
 .era-mobile-call-bar {
   display: none;
 }

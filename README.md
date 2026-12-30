@@ -1,7 +1,7 @@
 # Era E-Bike — Commercial E-Commerce Store, Service Portal & Custom WordPress Plugin
 
 [![Live Site](https://img.shields.io/badge/Live%20Production-eraebike.com.pl-8CC63F?style=for-the-badge&logo=googlechrome&logoColor=white)](https://eraebike.com.pl)
-[![Version](https://img.shields.io/badge/Plugin-v2.4.0-0c1406?style=for-the-badge)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Plugin-v2.5.0-0c1406?style=for-the-badge)](CHANGELOG.md)
 [![PHP 8](https://img.shields.io/badge/PHP%208-777BB4?style=for-the-badge&logo=php&logoColor=white)](wp-plugin/eraebike-tweaks/eraebike-tweaks.php)
 [![WordPress](https://img.shields.io/badge/WordPress-21759B?style=for-the-badge&logo=wordpress&logoColor=white)](https://wordpress.org)
 [![WooCommerce](https://img.shields.io/badge/WooCommerce-96588A?style=for-the-badge&logo=woocommerce&logoColor=white)](https://woocommerce.com)
@@ -47,6 +47,7 @@ Instead of relying on heavy third-party plugins or editing parent theme files, c
 | **Service Portal & Lightbox** | [`includes/class-era-service.php`](wp-plugin/eraebike-tweaks/includes/class-era-service.php) | Full-bleed `[era_service_ending]` page layout preserving authorized myStromer section, 6-card service scope (Hall sensors, motors, ION/Innergy/Bosch/Bafang/Panasonic/Yamaha, Enviolo/NuVinci), 6-photo workshop gallery with fullscreen Lightbox & brand logo grid. |
 | **Diagnostic Systems Slider** | [`includes/class-era-systems-slider.php`](wp-plugin/eraebike-tweaks/includes/class-era-systems-slider.php) | `[era_systems_slider]` autoplay carousel (4.5s interval, hover pause, touch swipe, responsive 3/2/1 columns, `prefers-reduced-motion` support). |
 | **Technical & Local SEO** | [`includes/class-era-seo.php`](wp-plugin/eraebike-tweaks/includes/class-era-seo.php) | Rank Math filter integration (`title`, `description`, `robots`, `canonical`), automatic category `<h1>` & meta descriptions, duplicate-content prevention (`noindex, follow` + canonical cleanup on filtered URLs), automatic image `alt` fallback, `BikeStore` + `Service` + `OfferCatalog` JSON-LD schema. |
+| **Product Availability UX & Media Sanitizer** | [`includes/class-era-product-ux.php`](wp-plugin/eraebike-tweaks/includes/class-era-product-ux.php) | Automatic `"Na zamówienie"` callout & badge, out-of-stock recovery box preserving SEO URLs, and ASCII upload filename sanitizer (`sanitize_file_name`) preventing non-ASCII/Chinese 404 image errors. |
 | **Zero-Dependency Vanilla JS** | [`assets/js/`](wp-plugin/eraebike-tweaks/assets/js/) | `eraebike-slider.js`, `eraebike-service.js`, `eraebike-systems-slider.js` — pure ES5/ES6 Vanilla JS, DOM-ready safe for LiteSpeed Cache JS deferral, modal/lightbox `document.body` teleportation. |
 | **Jasny Nordic Design Layer** | [`assets/css/eraebike-tweaks.css`](wp-plugin/eraebike-tweaks/assets/css/eraebike-tweaks.css) | Scoped CSS custom properties (`#f2f6ef`, `#ffffff`, `#0c1406`, `#8cc63f`), widened `1440px` WooCommerce container, responsive grids, high-contrast navigation fixes. |
 

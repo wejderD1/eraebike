@@ -2,6 +2,14 @@
 
 All notable production updates to the custom WordPress & WooCommerce plugin for **[eraebike.com.pl](https://eraebike.com.pl)** are documented here and tagged in Git.
 
+## [v2.5.0] — 2026-12-31
+### Added
+- `includes/class-era-product-ux.php`:
+  - Automatic `"Na zamówienie"` notice card (with phone CTA `500 610 137`) & catalog pill for backorder, `na-zamowienie` tagged, or on-order products.
+  - Out-of-stock recovery box (`"Brak w magazynie"` + `"Zobacz dostępne rowery →"` CTA) to preserve SEO product pages without losing conversions.
+  - `sanitize_file_name` filter automatically transliterating Polish diacritics and stripping Chinese/non-ASCII characters on media upload to prevent 404 broken images.
+- Expanded WooCommerce brand filter dictionary with **ENGWE**, Fiido, Eleglide, Samebike, Duotts, Ridstar, Lankeleisi, Jobobike, Lovelec, Overfly, Geobike, Crussis, HIMO, and ADO.
+
 ## [v2.4.0-seo] — 2026-12-30
 ### Added
 - `includes/class-era-seo.php`: Technical & Local SEO module integrated with Rank Math SEO.
