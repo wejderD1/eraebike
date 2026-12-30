@@ -1,5 +1,5 @@
 /**
- * Era E-Bike — Jasny Nordic + Brand Green (#8CC63F) Store Theme Layer (v2.3.1)
+ * Era E-Bike — Jasny Nordic + Brand Green (#8CC63F) Store Theme Layer (v2.3.2)
  * Harmonizes Astra + WooCommerce with Jasny Nordic palette while keeping
  * .era-shop-toolbar colors, Astra fonts, and logo header intact.
  * Author: Yurii Hnatiuk (@wejderD1)
@@ -26,9 +26,17 @@
   padding-bottom: 4px !important;
 }
 
-/* 2. High-contrast menu bar ONLY on shop/subpages (leaves transparent hero intact) */
+/* 2. High-contrast menu bar ONLY on shop/subpages + readable MegaMenu hover everywhere */
 body:not(.ast-theme-transparent-header) .ast-below-header-bar {
   background-color: #0c1406 !important;
+}
+
+#mega-menu-wrap-primary #mega-menu-primary > li.mega-menu-item > a.mega-menu-link:hover,
+#mega-menu-wrap-primary #mega-menu-primary > li.mega-menu-item > a.mega-menu-link:focus,
+#mega-menu-wrap-primary #mega-menu-primary > li.mega-menu-item.mega-toggle-on > a.mega-menu-link,
+#mega-menu-wrap-primary #mega-menu-primary > li.mega-menu-item.mega-current-menu-item > a.mega-menu-link {
+  color: #8cc63f !important;
+  background-color: transparent !important;
 }
 
 /* 3. Wider WooCommerce container & Jasny Nordic + #8CC63F Store Polish */
@@ -1736,9 +1744,13 @@ body.page-id-2279 .entry-content > .wp-block-shortcode {
 }
 
 /* Full-width Hero with proper top clearance for Astra Transparent Header (zero overlap!) */
+.era-srv-page > section.era-srv-hero,
 .era-srv-hero {
   position: relative;
-  width: 100%;
+  width: 100% !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
   padding: 215px 24px 76px;
   background-size: cover;
   background-position: center;
@@ -1805,8 +1817,12 @@ body.page-id-2279 .entry-content > .wp-block-shortcode {
 }
 
 /* Preserved myStromer Authorized Dealer Band (Nordic White) */
+.era-srv-page > section.era-srv-stromer-band,
 .era-srv-stromer-band {
-  width: 100%;
+  width: 100% !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
   background-color: #ffffff;
   border-bottom: 1px solid var(--era-nordic-border);
   box-shadow: 0 8px 24px rgba(12, 20, 6, 0.04);
